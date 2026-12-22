@@ -7,7 +7,7 @@
     <title>Christmas Tree!</title>
 </head>
 <body>
-    <h1>Send Me Messages!</h1>
+    <h1>Giving tree!</h1>
     <p id="count">0 messages!</p>
     <p id="hint" hidden>Tap the tree where you want your ornament!</p>
     <div id="tree">
@@ -15,6 +15,40 @@
     </div>
     <button id="hangButton">leave a gift!</button>
     <button id="cancelButton" class="outline" hidden>cancel</button>
+    <dialog id="writeBox">
+        <form id="form">
+            <h2>Send me a Message!</h2>
+
+            <p>Pick an ornament:</p>
+            <div id="picker">
+                <label><input type="radio" name="ornament" value="bulb1.png" checked><img src="images/bulb1.png" alt="Bulb 1"></label>
+                <label><input type="radio" name="ornament" value="bulb2.png" checked><img src="images/bulb2.png" alt="Bulb 1"></label>
+                <label><input type="radio" name="ornament" value="bulb3.png" checked><img src="images/bulb3.png" alt="Bulb 1"></label>
+            </div>
+            <label for="nameInput">Your name</label>
+            <input id="nameInput" type="text" maxlength="30" required>
+
+            <label for="messageInput">your message</label>
+            <textarea id="messageInput" maxlength="200" rows="4" required></textarea>
+
+            <p class="note">Your message will be shown to others!</p>
+            <button type="submit">Hang ornament!</button>
+            <button type="button" id="formCancel" class="outline">cancel</button>
+        </form>
+    </dialog>
+    <dialog id="readBox">
+        <img id="readGift" alt="" width="80">
+        <p id="readMessage"></p>
+        <p id="readName" class="note"></p>
+        <button id="closeButton" class="outline">close</button>
+    </dialog>
     
+
+
+
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
