@@ -25,4 +25,9 @@ const readBox = document.getElementById("readBox");
 const readGift = document.getElementById("readGift");
 const readMessage = document.getElementById("readMessage");
 const readName = document.getElementById("readName");
-const closeButton = document.getElementById("closeButton")
+const closeButton = document.getElementById("closeButton");
+
+let tapX = 0;
+let tapY = 0;
+let giftCount = 0;
+let placing = false;
