@@ -1,6 +1,3 @@
-firebase.initializeApp(firebaseConfig);
-const notebook = firebase.database().ref("gifts");
-
 const firebaseConfig = {
   apiKey: "AIzaSyAbSUoTKNKFb4SwF5MkSyqEYny4U44EoxM",
   authDomain: "christmastree-24bc2.firebaseapp.com",
@@ -8,6 +5,9 @@ const firebaseConfig = {
   projectId: "christmastree-24bc2",
   appId: "1:501317118346:web:c69508ca7d6a14d534c073"
 };
+
+firebase.initializeApp(firebaseConfig);
+const notebook = firebase.database().ref("gifts");
 
 const tree = document.getElementById("tree");
 const count = document.getElementById("count");
@@ -31,3 +31,80 @@ let tapX = 0;
 let tapY = 0;
 let giftCount = 0;
 let placing = false;
+
+function showGift(gift) {
+    const image = document.createElement("img");
+    image.src = gift.picture;
+    image.className = "gift";
+    image.style.left = gift.x + "%";
+    image.style.top = gift.y + "%";
+ 
+    image.addEventListener("click", function () {
+        readGift.src = gift.picture;
+        readMessage.textContent = gift.message;
+        readName.textContent = "from " + gift.name;
+        readBox.showModal();
+    });
+ 
+    tree.appendChild(image);
+ 
+    giftCount = giftCount + 1;
+    count.textContent = "gifts: " + giftCount;
+}
+
+notebook.on("child_added", function (snapshot) {
+    showGift(snapshot.val());
+});
+
+hangButton.addEventListener("click", function () {
+    placing = true;
+    tree.classList.add("placing");
+    hint.hidden = false;
+    hangButton.hidden = true;
+    cancelButton.hidden = false;
+});
+ 
+function stopPlacing() {
+    placing = false;
+    tree.classList.remove("placing");
+    hint.hidden = true;
+    hangButton.hidden = false;
+    cancelButton.hidden = true;
+}
+ 
+cancelButton.addEventListener("click", stopPlacing);
+
+tree.addEventListener("click", function (event) {
+    if (!placing) return;
+ 
+    const box = tree.getBoundingClientRect();
+    tapX = Math.round((event.clientX - box.left) / box.width * 100);
+    tapY = Math.round((event.clientY - box.top) / box.height * 100);
+ 
+    stopPlacing();
+    writeBox.showModal();
+});
+
+form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    const picture = form.querySelector("input[name='gift']:checked").value;
+ 
+    notebook.push({
+        name: nameInput.value.trim(),
+        message: messageInput.value.trim(),
+        picture: picture,
+        x: tapX,
+        y: tapY
+    });
+ 
+    messageInput.value = "";
+    writeBox.close();
+});
+
+formCancel.addEventListener("click", function () {
+    writeBox.close();
+});
+ 
+closeButton.addEventListener("click", function () {
+    readBox.close();
+});
