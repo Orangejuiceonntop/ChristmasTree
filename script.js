@@ -9,6 +9,10 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const notebook = firebase.database().ref("gifts");
 
+new cursoreffects.fairyDustCursor({
+  colors: ["#0875dc", "#579be9", "#b7cef2"]
+})
+
 const tree = document.getElementById("tree");
 const count = document.getElementById("count");
 const hint = document.getElementById("hint");

@@ -1,8 +1,5 @@
 body {
     background: #0d1b2e;
-    background-image: radial-gradient(circle, white 2px, transparent 3px), radial-gradient(circle, white 1px, transparent 2px);
-    background-size: 90px 90px, 50px 50px;
-    animation: snow 12s linear infinite;
     color: white;
     text-align: center;
     font-family: cursive;
