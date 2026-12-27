@@ -1,6 +1,8 @@
 body {
     background: #0d1b2e;
-    color: white;
+    background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1QeNzy0TWFxspRy5R3xFOgSor_-EZLUxgtb6PjZB8SM65Ya4nz-Lt7qUD&s=10);
+    background-size: cover;
+    color: black;
     text-align: center;
     font-family: "Varela Round", sans-serif;
     font-size: min(18px);
