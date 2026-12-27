@@ -2,16 +2,10 @@ body {
     background: #0d1b2e;
     color: white;
     text-align: center;
-    font-family: cursive;
+    font-family: "Varela Round", sans-serif;
     font-size: min(18px);
     padding: 16px;
     min-height: 100vh;
-}
-
-@keyframes snow {
-    to {
-        background-position: 0 90px, 25px 85px;
-    }
 }
 
 * {
@@ -36,8 +30,8 @@ body {
 }
 
 .outline {
-    background: transparent;
-    color: inherit;
+    background: #0d1b2e;
+    color: white;
 }
 
 .gift {
@@ -57,6 +51,7 @@ body {
 #picker {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 8px;
 }
 
@@ -76,6 +71,28 @@ body {
 }
 
 #picker input:checked + img {
-    border-color: green;
-    background: #e5f3e9;
+    border-color: #FDDC5C;
+    background: #f3f3e5;
+}
+
+#writeBox {
+    background-color: #e5eff3;
+    border-radius: 20px;
+    border: #314c72 4px solid;
+}
+
+button {
+    border-radius: 20px;
+    width: 120px;
+    height: 35px;
+    padding: 5px 10px;
+    font-size: 15px;
+    font-family: "Varela Round", sans-serif;
+    border: #314c72 3px solid;
+    cursor: pointer;
+    transition: transform .2s;
+}
+
+button:hover {
+    transform: scale(1.2);
 }

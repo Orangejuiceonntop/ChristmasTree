@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Varela+Round&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <title>Christmas Tree!</title>
 </head>
@@ -13,7 +16,7 @@
     <div id="tree">
         <img id="treeImg" src="images/tree.png" alt="christmas tree">
     </div>
-    <button id="hangButton">leave a gift!</button>
+    <button id="hangButton">Leave a gift!</button>
     <button id="cancelButton" class="outline" hidden>cancel</button>
     <dialog id="writeBox">
         <form id="form">
@@ -21,18 +24,18 @@
 
             <p>Pick an ornament:</p>
             <div id="picker">
-                <label><input type="radio" name="ornament" value="bulb1.png" checked><img src="images/bulb1.png" alt="Bulb 1"></label>
-                <label><input type="radio" name="ornament" value="bulb2.png" checked><img src="images/bulb2.png" alt="Bulb 1"></label>
-                <label><input type="radio" name="ornament" value="bulb3.png" checked><img src="images/bulb3.png" alt="Bulb 1"></label>
+                <label><input type="radio" name="gift" value="bulb1.png" checked><img src="images/bulb1.png" alt="Bulb 1"></label>
+                <label><input type="radio" name="gift" value="bulb2.png" checked><img src="images/bulb2.png" alt="Bulb 1"></label>
+                <label><input type="radio" name="gift" value="bulb3.png" checked><img src="images/bulb3.png" alt="Bulb 1"></label>
             </div>
-            <label for="nameInput">Your name</label>
+            <label for="nameInput">Name here:</label>
             <input id="nameInput" type="text" maxlength="30" required>
 
-            <label for="messageInput">your message</label>
+            <label for="messageInput">Write your message!</label>
             <textarea id="messageInput" maxlength="200" rows="4" required></textarea>
 
             <p class="note">Your message will be shown to others!</p>
-            <button type="submit">Hang ornament!</button>
+            <button type="submit" style="width: 180px">Hang ornament!</button>
             <button type="button" id="formCancel" class="outline">cancel</button>
         </form>
     </dialog>
